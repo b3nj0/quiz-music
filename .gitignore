@@ -1,0 +1,10 @@
+.DS_Store
+# Keep quiz pictures and answers out of the (public) repo
+pictures/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.avif
+answers.json

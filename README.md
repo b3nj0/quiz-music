@@ -31,6 +31,7 @@ Nothing needs installing on their laptop.
 
 Open the page in **Chrome** (or Edge or Firefox; Safari isn't supported by Spotify's player). On the **⚙ Setup** tab:
 
+1. **Quiz title:** type a name (e.g. "Christmas Quiz 2026"). It shows at the top of every screen and in the browser tab.
 1. **Log in with Spotify** and wait for "Quiz player: ready ✓".
 2. **Teams:** enter one per line.
 3. **Rounds:** add them with **+ Round (title only)**, **+ Music round** or **+ Picture round**.

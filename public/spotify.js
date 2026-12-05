@@ -172,10 +172,13 @@ let ready = null;
 
 // Stop the browser / OS "now playing" widgets from naming the song. The SDK
 // sets this metadata itself, so we overwrite it whenever the state changes.
+let mediaTitle = 'Family Quiz';
+export const setMediaTitle = (t) => (mediaTitle = t || 'Quiz');
+
 export function blankMediaSession() {
   if (!('mediaSession' in navigator)) return;
   try {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: 'Family Quiz', artist: '', album: '' });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: mediaTitle, artist: '', album: '' });
   } catch {}
 }
 

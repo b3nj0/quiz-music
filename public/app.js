@@ -20,7 +20,9 @@ const TYPE_LABEL = { music: '🎵 Music', pictures: '🖼 Pictures', text: '📝
 //   text:     note (optional line shown under the title)
 
 const STATE_KEY = 'quiz.state';
+const DEFAULT_TITLE = 'Family Quiz';
 const defaults = () => ({
+  title: DEFAULT_TITLE,
   teams: ['Team 1', 'Team 2', 'Team 3', 'Team 4', 'Team 5'],
   rounds: [],
   pictureRevealed: {}, // image id -> true
@@ -79,7 +81,15 @@ function toast(msg, kind = 'info') {
 
 // ---------------- rendering ----------------
 
+function applyTitle() {
+  const title = state.title || DEFAULT_TITLE;
+  $('#quiz-title').textContent = title;
+  document.title = title;
+  sp.setMediaTitle(title);
+}
+
 function render() {
+  applyTitle();
   const views = [{ id: 'setup', name: '⚙ Setup' }, ...state.rounds, { id: 'scores', name: '🏆 Scores' }];
   if (!views.some((v) => v.id === state.view)) state.view = 'setup';
 
@@ -126,6 +136,12 @@ function setupView() {
   <div class="panel setup-banner">
     <b>Set up before you start sharing your screen.</b>
     <span class="muted">This tab shows picture answers, and track names if you turn them on. During the quiz, stay on the round tabs and the Scores tab.</span>
+  </div>
+
+  <div class="panel">
+    <h2>Quiz title</h2>
+    <p class="muted">Shown at the top of every screen and in the browser tab.</p>
+    <input class="title-input" data-field="quiz-title" value="${esc(state.title)}" placeholder="${DEFAULT_TITLE}" maxlength="80">
   </div>
 
   <div class="panel">
@@ -824,6 +840,11 @@ document.addEventListener('change', (e) => {
 document.addEventListener('input', (e) => {
   const el = e.target;
   const d = el.dataset;
+  if (d.field === 'quiz-title') {
+    state.title = el.value.trim();
+    applyTitle(); // live update without re-rendering the input
+    return save();
+  }
   if (d.field === 'pic-answer') {
     const im = getRound(d.round)?.images.find((x) => x.id === d.img);
     if (im) im.answer = el.value;

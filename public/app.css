@@ -238,6 +238,35 @@ table.scores .total { font-weight: 800; font-size: 22px; color: var(--gold); }
 .leaderboard .pts { font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
 .leaderboard li.first { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--panel)); font-size: 32px; }
 
+/* ---------- round setup ---------- */
+.round-setup { background: var(--panel-2); }
+.badge {
+  align-self: center;
+  background: #0c1120; border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; font-size: 14px; color: var(--muted); white-space: nowrap;
+}
+label.grow { flex: 1; min-width: 220px; }
+label.grow input { width: 100%; }
+label.inline { flex-direction: row; align-items: center; gap: 8px; font-size: 15px; }
+.filebtn.primary-ish { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+.pic-edit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 8px; }
+.pic-edit { background: #0c1120; border: 1px solid var(--line); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.pic-edit .thumb { position: relative; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; background: #000; display: grid; place-items: center; }
+.pic-edit .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pic-edit .thumb .n { position: absolute; top: 4px; left: 4px; background: #000b; border-radius: 6px; padding: 0 7px; font-weight: 800; font-size: 14px; }
+.pic-edit input { width: 100%; }
+.pic-btns { display: flex; gap: 6px; }
+.pic-btns button { flex: 1; padding: 4px 0; }
+
+/* ---------- title-only round ---------- */
+.title-card { text-align: center; padding: 14vh 20px; }
+.title-card .kicker { color: var(--accent); font-weight: 800; font-size: 26px; letter-spacing: 3px; text-transform: uppercase; }
+.title-card h1 { font-size: clamp(48px, 8vw, 110px); line-height: 1.05; margin: 14px 0 18px; letter-spacing: -1px; }
+.title-card p { font-size: 26px; color: var(--muted); margin: 0; }
+
+.scroll-x { overflow-x: auto; }
+
 /* ---------- toast ---------- */
 .toast {
   position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 30px);

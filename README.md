@@ -33,20 +33,22 @@ Open the page in **Chrome** (or Edge or Firefox; Safari isn't supported by Spoti
 
 1. **Log in with Spotify** and wait for "Quiz player: ready ✓".
 2. **Teams:** enter one per line.
-3. **+ Add music round**, pick a playlist, then **Load tracks**.
+3. **Rounds:** add them with **+ Round (title only)**, **+ Music round** or **+ Picture round**.
+   They appear as tabs in this order and each gets a scoreboard column.
+   Use **↑ ↓** to reorder and **Remove round** to delete one you added by mistake (this also removes its scores).
+   - **Title only:** for rounds where you read the questions out. The screen shows "Round N", the title, and an optional note (e.g. "10 questions").
+4. **Music rounds:** pick a playlist, then **Load tracks**.
    - The dropdown splits playlists into *Your playlists* and *Made by others*. Only your own will load.
      To use someone else's playlist: open it in Spotify, press ⌘A, right-click → **Add to playlist → New playlist**.
    - Set a default start point (to skip intros) and clip length, then click **Apply to all tracks**, or tweak each track. Use **▶ Test** to check them.
    - Untick **Stop at end of clip** to play whole tracks.
    - *Show track names* lets you check the list. **Untick it before you share your screen.**
-4. **Pictures (optional):** click **Choose pictures folder…** and pick a folder on your computer.
-   - Images directly in the folder make one round; each subfolder becomes its own round.
-   - Images appear in filename order, so number them: `01.jpg`, `02.jpg`, …
-   - Answers come from an `answers.json` in the same folder: `{ "01.jpg": "Eiffel Tower", "02.jpg": "Grandad in 1975" }`.
-     If there's no entry, the filename is used (`03-big-ben.jpg` becomes "big ben").
-   - The pictures are never uploaded anywhere. After reloading the page, choose the folder again.
+5. **Picture rounds:** click **+ Add pictures…** and choose one or more images (⌘-click to pick several; you can add more later).
+   Type the answer under each picture; it stays hidden until you click **Reveal answer** during the quiz.
+   Use **← →** to reorder pictures and **✕** to remove one.
+   Pictures are stored in that browser only (never uploaded) and are still there after a reload.
 
-Teams, tracks, start points, scores and reveals are saved in that browser, so a reload loses nothing.
+Teams, rounds, tracks, start points, pictures, answers, scores and reveals are all saved in that browser, so a reload loses nothing.
 **Reset scores & reveals** starts a fresh game.
 
 ## 3. Running the quiz
@@ -55,6 +57,7 @@ Teams, tracks, start points, scores and reveals are saved in that browser, so a 
   **Click anywhere on the bar** to jump there. With *Stop at end of clip* ticked it pauses at the end of the gold section,
   and **▶ Continue** carries on. **↺ Replay clip** goes back to the start point. **Space** pauses and resumes.
   **Reveal** on a card shows the album art, title and artist, and **Reveal all** reveals the whole round at the end.
+- **Title-only round:** shows the round number and title while you read out the questions.
 - **Picture round:** use **‹ ›** or the arrow keys, and **Reveal answer**. **Show all pictures** gives an overview with **Reveal all**.
 - **🏆 Scores:** enter points per round (half points allowed, plus a Bonus column). **Show leaderboard** shows the ranking.
 
